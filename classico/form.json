@@ -1,0 +1,43 @@
+{
+  "fields": [
+    {
+      "id": "name",
+      "type": "text",
+      "required": true,
+      "leadProperty": "fullName",
+      "label": "Nome"
+    },
+    {
+      "id": "phone",
+      "type": "phone",
+      "required": true,
+      "leadProperty": "phone",
+      "label": "WhatsApp"
+    },
+    {
+      "id": "service",
+      "type": "text",
+      "required": false,
+      "leadProperty": "interest",
+      "label": "O que você quer fazer?"
+    },
+    {
+      "id": "day",
+      "type": "text",
+      "required": false,
+      "label": "Qual dia você prefere?"
+    },
+    {
+      "id": "period",
+      "type": "text",
+      "required": false,
+      "label": "Em qual período?"
+    },
+    {
+      "id": "novidades",
+      "type": "consent",
+      "required": false,
+      "label": "Quero receber novidades e promoções pelo WhatsApp"
+    }
+  ]
+}
