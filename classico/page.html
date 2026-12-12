@@ -10,13 +10,13 @@
 </header>
 <main class="salon-main salon-shell">
   <section class="salon-section" id="tpl-booking">
-    <h2 data-brave-if="booking-open">Agende seu horário</h2>
-    <h2 data-brave-if="booking-closed">Peça seu horário</h2>
+    <h2 data-brave-if="business-services">Serviços</h2>
     <ul class="salon-services" data-brave-if="business-services" data-brave-slot="business-services"></ul>
     <div class="salon-booking" data-brave-if="booking-open">
       <div id="tpl-calendar" data-brave-booking></div>
     </div>
     <div class="salon-booking" data-brave-if="booking-closed">
+      <h2>Peça seu horário</h2>
       <p>Conte o que você quer fazer e quando prefere. A gente confirma com você pelo WhatsApp.</p>
       <div data-brave-form></div>
       <p class="salon-form-note">Ao enviar, você concorda que <span data-brave-slot="business-name"></span> fale com você pelo WhatsApp para confirmar. Seus dados ficam só com <span data-brave-slot="business-name"></span>. <a href="#tpl-privacy">Privacidade</a></p>
