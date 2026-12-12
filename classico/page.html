@@ -1,20 +1,60 @@
-<main>
-  <header>
-    <p><small data-brave-slot="business-name"></small></p>
-    <h1>Agende seu horário</h1>
-    <p>Conte o que você quer fazer e quando prefere. A gente confirma com você pelo WhatsApp.</p>
+<header class="salon-hero">
+  <img class="salon-hero__cover" data-brave-slot="business-cover" alt="">
+  <div class="salon-hero__content salon-shell">
+    <img class="salon-hero__logo" data-brave-slot="business-logo" alt="" width="72" height="72">
+    <h1 data-brave-slot="business-name"></h1>
     <p data-brave-slot="business-city"></p>
-  </header>
-  <div>
-    <div data-brave-form></div>
-    <p>Ao enviar, você concorda que <span data-brave-slot="business-name"></span> fale com você pelo WhatsApp para confirmar. Seus dados ficam só com <span data-brave-slot="business-name"></span>. Privacidade</p>
+    <a class="salon-button salon-button--hero" data-brave-slot="booking-state" data-state="open" href="#tpl-booking">Agendar horário</a>
+    <a class="salon-button salon-button--hero" data-brave-slot="booking-state" data-state="closed" href="#tpl-booking">Pedir horário</a>
   </div>
-  <section>
-    <h2>Como funciona</h2>
-    <ol>
-      <li>Você manda o pedido por aqui.</li>
-      <li><span data-brave-slot="business-name"></span> chama você no WhatsApp.</li>
-      <li>Pronto, é só chegar no horário combinado.</li>
-    </ol>
+</header>
+<main class="salon-main salon-shell">
+  <section class="salon-section" id="tpl-booking">
+    <h2 data-brave-slot="booking-state" data-state="open">Agende seu horário</h2>
+    <h2 data-brave-slot="booking-state" data-state="closed">Peça seu horário</h2>
+    <ul class="salon-services" data-brave-slot="business-services"></ul>
+    <div class="salon-booking" data-brave-slot="booking-state" data-state="open">
+      <div id="tpl-calendar" data-brave-booking></div>
+    </div>
+    <div class="salon-booking" data-brave-slot="booking-state" data-state="closed">
+      <p>Conte o que você quer fazer e quando prefere. A gente confirma com você pelo WhatsApp.</p>
+      <div data-brave-form></div>
+      <p class="salon-form-note">Ao enviar, você concorda que <span data-brave-slot="business-name"></span> fale com você pelo WhatsApp para confirmar. Seus dados ficam só com <span data-brave-slot="business-name"></span>. <a href="#tpl-privacy">Privacidade</a></p>
+    </div>
+  </section>
+  <section class="salon-section" data-brave-slot="business-about">
+    <h2>Sobre o salão</h2>
+    <p></p>
+  </section>
+  <section class="salon-section">
+    <h2>Onde e quando</h2>
+    <div class="salon-location">
+      <div>
+        <p data-brave-slot="business-city"></p>
+        <p data-brave-slot="business-address"></p>
+        <a class="salon-link" data-brave-slot="business-directions">Como chegar</a>
+      </div>
+      <div data-brave-slot="business-hours">
+        <h3>Horário de atendimento</h3>
+        <p></p>
+      </div>
+    </div>
+  </section>
+  <section class="salon-section">
+    <h2>Contato</h2>
+    <a class="salon-button" data-brave-slot="business-whatsapp">WhatsApp</a>
+    <ul class="salon-socials" data-brave-slot="business-socials"></ul>
   </section>
 </main>
+<footer class="salon-footer" id="tpl-privacy">
+  <div class="salon-shell">
+    <p class="salon-footer__name" data-brave-slot="business-name"></p>
+    <h2>Privacidade</h2>
+    <p>Para falar sobre seus dados, entre em contato pelo WhatsApp.</p>
+  </div>
+</footer>
+<nav class="salon-mobile-bar" aria-label="Agendamento e contato">
+  <a class="salon-button" data-brave-slot="booking-state" data-state="open" href="#tpl-booking">Agendar</a>
+  <a class="salon-button" data-brave-slot="booking-state" data-state="closed" href="#tpl-booking">Pedir horário</a>
+  <a class="salon-button salon-button--outline" data-brave-slot="business-whatsapp">WhatsApp</a>
+</nav>

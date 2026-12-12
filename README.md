@@ -11,3 +11,26 @@ Modelos públicos das páginas do Floreo. O services-manager lê cada modelo em 
 - Nada de segredo, credencial, endereço interno ou dado de cliente.
 - Toda mudança entra por pull request, com a revisão do CTO e da CPO da Brave Platform. Ninguém escreve direto na `main`.
 - Uma revisão já usada por uma página publicada nunca é reescrita. Mudança gera uma revisão nova.
+
+## Marcadores do «classico»
+
+Quem preenche escapa texto e atributos, aplica os valores a todas as ocorrências e remove o elemento inteiro de um marcador opcional quando o valor falta. Os destinos são preenchidos na publicação, conforme os dados do salão.
+
+| Marcador | Valor e tratamento |
+| --- | --- |
+| `business-name` | Nome do salão, obrigatório. Preenche o texto. |
+| `business-city` | Cidade e estado, obrigatórios. Preenche o texto. |
+| `business-cover` | Imagem opcional de capa. Preenche `src` e o texto alternativo quando a capa for informativa. |
+| `business-logo` | Imagem opcional do logotipo. Preenche `src`. O `alt` fica vazio quando o nome ao lado já identifica o salão. |
+| `business-about` | Apresentação curta, opcional. Preenche o parágrafo da seção. |
+| `business-address` | Endereço físico, opcional. Preenche o texto. |
+| `business-directions` | Link opcional de rotas derivado do endereço. Preenche `href` quando há endereço e destino. |
+| `business-hours` | Texto do expediente, opcional. Preenche o parágrafo do bloco. |
+| `business-whatsapp` | Destino obrigatório da conversa no WhatsApp. Preenche `href` com a mensagem «Olá! Vim pela sua página.». |
+| `business-socials` | Lista opcional de pares `{ label, href }`. Cada rede vira um `li` com um link. |
+| `business-services` | Lista ordenada de `{ name, durationMinutes, priceFromCents? }` em BRL. Cada serviço vira um `li` com nome, duração e, quando preenchido, o preço «a partir de». Com a agenda aberta, a lista tem pelo menos um serviço. Acima da duração da agenda, o link diz «Combinar pelo WhatsApp» e inclui o serviço na mensagem. Os demais levam à agenda. Com a agenda fechada, levam ao formulário. |
+| `booking-state` | Estado obrigatório `open` ou `closed`. Mantém os elementos cujo `data-state` coincide com o valor e remove os demais. |
+| `data-brave-booking` | Ponto de montagem do widget no estado aberto. |
+| `data-brave-form` | Ponto de montagem do formulário de `classico/form.json` no estado fechado. |
+
+A página usa classes `salon-*` para a folha de estilo de quem publica. O local da folha na publicação será definido na revisão com o CTO.
