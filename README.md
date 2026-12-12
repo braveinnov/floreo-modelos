@@ -14,7 +14,7 @@ Modelos públicos das páginas do Floreo. O services-manager lê cada modelo em 
 
 ## Marcadores do «classico»
 
-Quem preenche escapa texto e atributos, aplica os valores a todas as ocorrências e remove o elemento inteiro de um marcador opcional quando o valor falta. Os destinos são preenchidos na publicação, conforme os dados do salão.
+Quem preenche escapa texto e atributos e aplica os valores a todas as ocorrências. Cada elemento com `data-brave-slot` começa vazio. `data-brave-if` remove o elemento inteiro quando a condição é falsa. As condições são `booking-open`, `booking-closed` e o nome de um slot opcional, verdadeiro quando há valor. Os destinos e o texto visível dos links são preenchidos na publicação, usando o rótulo do modelo em `aria-label`.
 
 | Marcador | Valor e tratamento |
 | --- | --- |
@@ -22,15 +22,14 @@ Quem preenche escapa texto e atributos, aplica os valores a todas as ocorrência
 | `business-city` | Cidade e estado, obrigatórios. Preenche o texto. |
 | `business-cover` | Imagem opcional de capa. Preenche `src` e o texto alternativo quando a capa for informativa. |
 | `business-logo` | Imagem opcional do logotipo. Preenche `src`. O `alt` fica vazio quando o nome ao lado já identifica o salão. |
-| `business-about` | Apresentação curta, opcional. Preenche o parágrafo da seção. |
+| `business-about` | Apresentação curta, opcional. Preenche o parágrafo vazio da seção condicional. |
 | `business-address` | Endereço físico, opcional. Preenche o texto. |
 | `business-directions` | Link opcional de rotas derivado do endereço. Preenche `href` quando há endereço e destino. |
 | `business-hours` | Texto do expediente, opcional. Preenche o parágrafo do bloco. |
 | `business-whatsapp` | Destino obrigatório da conversa no WhatsApp. Preenche `href` com a mensagem «Olá! Vim pela sua página.». |
-| `business-socials` | Lista opcional de pares `{ label, href }`. Cada rede vira um `li` com um link. |
-| `business-services` | Lista ordenada de `{ name, durationMinutes, priceFromCents? }` em BRL. Cada serviço vira um `li` com nome, duração e, quando preenchido, o preço «a partir de». Com a agenda aberta, a lista tem pelo menos um serviço. Acima da duração da agenda, o link diz «Combinar pelo WhatsApp» e usa a mensagem «Olá! Vim pela sua página e quero combinar um horário de {serviço}.». Os demais levam à agenda. Com a agenda fechada, levam ao formulário. |
-| `booking-state` | Estado obrigatório `open` ou `closed`. Mantém os elementos cujo `data-state` coincide com o valor e remove os demais. |
+| `business-socials` | Lista opcional de `{ network, href }`. Cada rede vira um `li` com um link. Rótulos fixos do modelo: `instagram` é «Instagram», `facebook` é «Facebook», `tiktok` é «TikTok» e `site` é «Site». |
+| `business-services` | Lista de até 30 itens `{ id, name, durationMinutes, priceFromCents? }`, na ordem recebida. O `id` é estável, `name` tem de 1 a 80 caracteres, `durationMinutes` é um inteiro de 5 a 600 e `priceFromCents` é um inteiro opcional de 0 a 10.000.000 em BRL. Cada serviço vira um `li` com nome, duração e, quando preenchido, o preço «a partir de». Com a agenda aberta, a lista tem pelo menos um serviço. Acima da duração da agenda, o link diz «Combinar pelo WhatsApp» e usa a mensagem «Olá! Vim pela sua página e quero combinar um horário de {serviço}.». Os demais levam à agenda. Com a agenda fechada, levam ao formulário. |
 | `data-brave-booking` | Ponto de montagem do widget no estado aberto. |
 | `data-brave-form` | Ponto de montagem do formulário de `classico/form.json` no estado fechado. |
 
-A página usa classes `salon-*` para a folha de estilo de quem publica. O local da folha na publicação será definido na revisão com o CTO.
+A página usa classes `salon-*` para a folha de estilo de quem publica. O modelo não declara folha de estilo nem estilos em linha.
