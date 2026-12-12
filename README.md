@@ -28,7 +28,7 @@ Quem preenche escapa texto e atributos, aplica os valores a todas as ocorrência
 | `business-hours` | Texto do expediente, opcional. Preenche o parágrafo do bloco. |
 | `business-whatsapp` | Destino obrigatório da conversa no WhatsApp. Preenche `href` com a mensagem «Olá! Vim pela sua página.». |
 | `business-socials` | Lista opcional de pares `{ label, href }`. Cada rede vira um `li` com um link. |
-| `business-services` | Lista ordenada de `{ name, durationMinutes, priceFromCents? }` em BRL. Cada serviço vira um `li` com nome, duração e, quando preenchido, o preço «a partir de». Com a agenda aberta, a lista tem pelo menos um serviço. Acima da duração da agenda, o link diz «Combinar pelo WhatsApp» e inclui o serviço na mensagem. Os demais levam à agenda. Com a agenda fechada, levam ao formulário. |
+| `business-services` | Lista ordenada de `{ name, durationMinutes, priceFromCents? }` em BRL. Cada serviço vira um `li` com nome, duração e, quando preenchido, o preço «a partir de». Com a agenda aberta, a lista tem pelo menos um serviço. Acima da duração da agenda, o link diz «Combinar pelo WhatsApp» e usa a mensagem «Olá! Vim pela sua página e quero combinar um horário de {serviço}.». Os demais levam à agenda. Com a agenda fechada, levam ao formulário. |
 | `booking-state` | Estado obrigatório `open` ou `closed`. Mantém os elementos cujo `data-state` coincide com o valor e remove os demais. |
 | `data-brave-booking` | Ponto de montagem do widget no estado aberto. |
 | `data-brave-form` | Ponto de montagem do formulário de `classico/form.json` no estado fechado. |
