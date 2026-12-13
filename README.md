@@ -34,11 +34,8 @@ Quem preenche escapa texto e atributos e aplica os valores a todas as ocorrênci
 
 A página usa classes `salon-*` para a folha de estilo de quem publica. O modelo não declara folha de estilo nem estilos em linha.
 
-## Proposta para a prévia do Pêssego
+## Proposta para a segunda imagem do Pêssego
 
-O verificador atual do SM ainda precisa aceitar estas condições e slots opcionais. A mudança de contrato passa pela revisão do CTO.
+`business-cover-secondary` é o `<img>` vazio e condicional em `.salon-hero__media`, junto da imagem de capa. Não há `src` no modelo. Se o salão não tiver capa principal ou segunda imagem, o publicador remove o elemento.
 
-| Marcador | Valor e tratamento |
-| --- | --- |
-| `business-cover-secondary` | Segunda imagem, opcional e dependente da capa principal. Preenche `src` e o texto alternativo quando a imagem for informativa. Sem imagem, o publicador remove o elemento. |
-| `business-team` | Lista opcional de `{ name, specialty, bio, portrait }`, na ordem recebida. O publicador escreve um `li` por pessoa, com nome, especialidade e biografia escapados, e um retrato opcional de origem aprovada servido pela própria página. Quando falta retrato, exibe as iniciais do nome. Sem lista, a seção inteira sai. |
+A proposta é guardar na configuração visual da página um identificador opcional da segunda foto de capa escolhida pelo salão. O publicador resolve esse identificador na biblioteca de imagens aprovada, escreve o `src` e preenche o `alt` quando a imagem transmite informação. O verificador do SM ainda precisa reconhecer o slot e a condição. O campo de origem depende da aprovação deste contrato.
