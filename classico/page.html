@@ -17,9 +17,17 @@
   </section>
   <section class="salon-section" id="tpl-booking" data-brave-if="business-services">
     <h2>Serviços</h2>
-    <p class="salon-services-intro" data-brave-if="booking-open">Escolha um serviço para ver os horários livres.</p>
+    <p class="salon-services-intro" data-brave-if="booking-open">Escolha um serviço e veja os horários livres na agenda do salão.</p>
     <ul class="salon-services" data-brave-slot="business-services"></ul>
-    <div id="tpl-calendar" class="salon-booking" data-brave-if="booking-open" data-brave-booking></div>
+    <a class="salon-button salon-button--outline salon-service-request" data-brave-if="booking-closed" href="#tpl-request">Pedir horário</a>
+    <div class="salon-booking" data-brave-if="booking-open">
+      <div class="salon-booking__summary">
+        <div class="salon-booking__choices"></div>
+        <a href="#tpl-booking">Trocar serviço</a>
+      </div>
+      <p class="salon-booking__intro">Estes são os horários livres na agenda do salão. A confirmação chega pelo seu WhatsApp.</p>
+      <div id="tpl-calendar" data-brave-booking></div>
+    </div>
   </section>
   <section class="salon-section" data-brave-if="business-about">
     <h2>Sobre o espaço</h2>
