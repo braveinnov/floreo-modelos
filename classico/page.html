@@ -1,4 +1,17 @@
-<header class="salon-hero">
+<header class="salon-topbar">
+  <div class="salon-topbar__inner salon-shell">
+    <a class="salon-topbar__brand" href="#tpl-inicio"><span data-brave-slot="business-name"></span></a>
+    <nav class="salon-topbar__nav" aria-label="Seções do salão">
+      <a href="#tpl-inicio">Início</a>
+      <a data-brave-if="business-services" href="#tpl-booking">Serviços</a>
+      <a data-brave-if="business-about" href="#tpl-sobre">Sobre</a>
+      <a href="#tpl-contato">Contato</a>
+    </nav>
+    <a class="salon-button salon-topbar__cta" data-brave-if="booking-open" href="#tpl-booking">Agendar horário</a>
+    <a class="salon-button salon-topbar__cta" data-brave-if="booking-closed" href="#tpl-request">Pedir horário</a>
+  </div>
+</header>
+<section class="salon-hero" id="tpl-inicio">
   <img class="salon-hero__cover" data-brave-if="business-cover" data-brave-slot="business-cover" alt="">
   <div class="salon-hero__content">
     <img class="salon-hero__logo" data-brave-if="business-logo" data-brave-slot="business-logo" alt="" width="72" height="72">
@@ -7,7 +20,7 @@
     <a class="salon-button salon-button--hero" data-brave-if="booking-open" href="#tpl-booking">Agendar horário</a>
     <a class="salon-button salon-button--hero" data-brave-if="booking-closed" href="#tpl-request">Pedir horário</a>
   </div>
-</header>
+</section>
 <main class="salon-main salon-shell">
   <section class="salon-section salon-request" id="tpl-request" data-brave-if="booking-closed">
     <h2>Peça seu horário</h2>
@@ -29,7 +42,7 @@
       <div id="tpl-calendar" data-brave-booking></div>
     </div>
   </section>
-  <section class="salon-section" data-brave-if="business-about">
+  <section class="salon-section" id="tpl-sobre" data-brave-if="business-about">
     <h2>Sobre o espaço</h2>
     <p data-brave-slot="business-about"></p>
   </section>
@@ -49,7 +62,7 @@
       </div>
     </div>
   </section>
-  <section class="salon-section">
+  <section class="salon-section" id="tpl-contato">
     <h2>Contato</h2>
     <div class="salon-contact">
       <a class="salon-button salon-button--outline" data-brave-slot="business-whatsapp" aria-label="Chamar no WhatsApp"></a>
