@@ -14,6 +14,7 @@
 <section class="salon-hero" id="tpl-inicio">
   <div class="salon-hero__media" data-brave-if="business-cover">
     <img class="salon-hero__cover" data-brave-slot="business-cover" alt="">
+    <img class="salon-hero__cover salon-hero__cover--secondary" data-brave-if="business-cover-secondary" data-brave-slot="business-cover-secondary" alt="">
   </div>
   <div class="salon-hero__content">
     <img class="salon-hero__logo" data-brave-if="business-logo" data-brave-slot="business-logo" alt="" width="72" height="72">
@@ -47,6 +48,14 @@
   <section class="salon-section" id="tpl-sobre" data-brave-if="business-about">
     <h2>Sobre o espaço</h2>
     <p data-brave-slot="business-about"></p>
+  </section>
+  <section class="salon-section salon-team" data-brave-if="business-team">
+    <div class="salon-team__heading">
+      <h2>Quem vai te atender</h2>
+      <span class="salon-team__badge">Prévia</span>
+    </div>
+    <p>Esta seção chega às páginas dos salões numa próxima versão.</p>
+    <ul class="salon-team__list" data-brave-slot="business-team"></ul>
   </section>
   <section class="salon-section" id="tpl-onde">
     <h2>Onde e quando</h2>

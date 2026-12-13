@@ -33,3 +33,12 @@ Quem preenche escapa texto e atributos e aplica os valores a todas as ocorrênci
 | `data-brave-form` | Ponto de montagem do formulário de `classico/form.json` no estado fechado. |
 
 A página usa classes `salon-*` para a folha de estilo de quem publica. O modelo não declara folha de estilo nem estilos em linha.
+
+## Proposta para a prévia do Pêssego
+
+O verificador atual do SM ainda precisa aceitar estas condições e slots opcionais. A mudança de contrato passa pela revisão do CTO.
+
+| Marcador | Valor e tratamento |
+| --- | --- |
+| `business-cover-secondary` | Segunda imagem, opcional e dependente da capa principal. Preenche `src` e o texto alternativo quando a imagem for informativa. Sem imagem, o publicador remove o elemento. |
+| `business-team` | Lista opcional de `{ name, specialty, bio, portrait }`, na ordem recebida. O publicador escreve um `li` por pessoa, com nome, especialidade e biografia escapados, e um retrato de origem aprovada servido pela própria página. Sem lista, a seção inteira sai. |
