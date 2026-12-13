@@ -2,9 +2,9 @@
   <div class="salon-topbar__inner salon-shell">
     <a class="salon-topbar__brand" href="#tpl-inicio"><span data-brave-slot="business-name"></span></a>
     <nav class="salon-topbar__nav" aria-label="Seções do salão">
-      <a href="#tpl-inicio">Início</a>
       <a data-brave-if="business-services" href="#tpl-booking">Serviços</a>
       <a data-brave-if="business-about" href="#tpl-sobre">Sobre</a>
+      <a href="#tpl-onde">Onde e quando</a>
       <a href="#tpl-contato">Contato</a>
     </nav>
     <a class="salon-button salon-topbar__cta" data-brave-if="booking-open" href="#tpl-booking">Agendar horário</a>
@@ -48,7 +48,7 @@
     <h2>Sobre o espaço</h2>
     <p data-brave-slot="business-about"></p>
   </section>
-  <section class="salon-section">
+  <section class="salon-section" id="tpl-onde">
     <h2>Onde e quando</h2>
     <div class="salon-location">
       <div>
