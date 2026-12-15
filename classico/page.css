@@ -148,6 +148,11 @@ a { color: var(--bui-button-bg-primary); }
   padding-block: clamp(2rem, calc(1.5rem + 2.5vw), 4.5rem);
 }
 
+/* With the calendar first, the main section supplies the space after the hero. */
+body:has(#tpl-booking > .salon-booking:first-child) .salon-hero__content {
+  padding-block-end: 0;
+}
+
 .salon-hero h1 {
   max-inline-size: min(100%, 19ch);
   overflow-wrap: anywhere;
@@ -257,10 +262,7 @@ a { color: var(--bui-button-bg-primary); }
 .salon-service-request { margin-block-start: clamp(1rem, calc(.8rem + 1vw), 2rem); }
 
 /* The publisher emits a fragment link and a matching choice for each bookable service. */
-.salon-services:has(> :only-child) .salon-service__action[href^="#tpl-service-"],
-#tpl-booking:not(:has(.salon-services > :nth-child(2))) .salon-booking__summary > a {
-  display: none;
-}
+.salon-services:has(> :only-child) .salon-service__action[href^="#tpl-service-"] { display: none; }
 
 .salon-booking {
   inline-size: min(100%, 48.75rem);
@@ -271,6 +273,7 @@ a { color: var(--bui-button-bg-primary); }
   background: var(--bui-color-bg-brand-subtle);
 }
 
+#tpl-booking > .salon-booking:first-child { margin-block-start: 0; }
 #tpl-booking:has(.salon-services > li) .salon-booking { display: none; }
 #tpl-booking:has(.salon-services > :only-child) .salon-booking:has(.salon-booking__choice),
 #tpl-booking .salon-booking:has(.salon-booking__choice:target) { display: block; }
@@ -285,9 +288,9 @@ a { color: var(--bui-button-bg-primary); }
 }
 
 .salon-booking__choice { display: none; overflow-wrap: anywhere; }
-.salon-booking__choice:target,
-#tpl-booking:has(.salon-services > :only-child) .salon-booking__choice:only-child { display: block; }
-.salon-booking__summary:not(:has(.salon-booking__choice)) { display: none; }
+.salon-booking__choice:target { display: block; }
+.salon-booking__summary:not(:has(.salon-booking__choice)),
+#tpl-booking:has(.salon-services > :only-child) .salon-booking__summary { display: none; }
 .salon-booking__intro { margin-block: 4px clamp(.75rem, calc(.65rem + .5vw), 1.25rem); font-size: clamp(.875rem, calc(.85rem + .125vw), 1rem); color: var(--bui-color-text-muted); }
 #tpl-calendar { min-inline-size: 0; }
 .salon-location { display: grid; gap: clamp(1rem, calc(.8rem + 1vw), 2rem); }
