@@ -2,7 +2,7 @@
   <div class="salon-topbar__inner salon-shell">
     <a class="salon-topbar__brand" href="#tpl-inicio"><span data-brave-slot="business-name"></span></a>
     <nav class="salon-topbar__nav" aria-label="Seções do salão">
-      <a data-brave-if="business-services" href="#tpl-booking">Serviços</a>
+      <a data-brave-if="business-services" href="#tpl-services">Serviços</a>
       <a data-brave-if="business-about" href="#tpl-sobre">Sobre</a>
       <a href="#tpl-onde">Onde e quando</a>
       <a href="#tpl-contato">Contato</a>
@@ -12,7 +12,7 @@
     <details class="salon-topbar__menu">
       <summary>Menu<span class="salon-topbar__menu-icon" aria-hidden="true"></span></summary>
       <nav aria-label="Seções do salão">
-        <a data-brave-if="business-services" href="#tpl-booking">Serviços</a>
+        <a data-brave-if="business-services" href="#tpl-services">Serviços</a>
         <a data-brave-if="business-about" href="#tpl-sobre">Sobre</a>
         <a href="#tpl-onde">Onde e quando</a>
         <a href="#tpl-contato">Contato</a>
@@ -39,11 +39,13 @@
     <div data-brave-form></div>
     <p class="salon-form-note">Ao enviar, você concorda que <span data-brave-slot="business-name"></span> fale com você pelo WhatsApp para confirmar. Seus dados ficam só com <span data-brave-slot="business-name"></span>. <a href="#tpl-privacy">Privacidade</a></p>
   </section>
-  <section class="salon-section" id="tpl-booking" tabindex="-1" data-brave-if="business-services">
-    <h2>Serviços</h2>
-    <p class="salon-services-intro" data-brave-if="booking-open">Escolha um serviço e veja os horários livres na agenda do salão.</p>
-    <ul class="salon-services" data-brave-slot="business-services"></ul>
-    <a class="salon-button salon-button--outline salon-service-request" data-brave-if="booking-closed" href="#tpl-request">Pedir horário</a>
+  <section class="salon-section" id="tpl-booking" tabindex="-1">
+    <div id="tpl-services" tabindex="-1" data-brave-if="business-services">
+      <h2>Serviços</h2>
+      <p class="salon-services-intro" data-brave-if="booking-open">Escolha um serviço e veja os horários livres na agenda do salão.</p>
+      <ul class="salon-services" data-brave-slot="business-services"></ul>
+      <a class="salon-button salon-button--outline salon-service-request" data-brave-if="booking-closed" href="#tpl-request">Pedir horário</a>
+    </div>
     <div class="salon-booking" data-brave-if="booking-open">
       <div class="salon-booking__summary">
         <div class="salon-booking__choices"></div>

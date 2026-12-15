@@ -1,0 +1,415 @@
+:root {
+  scroll-padding-block-start: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  container: salon / inline-size;
+  margin: 0;
+  background: var(--bui-color-bg-page);
+  color: var(--bui-color-text-default);
+  font: clamp(1rem, calc(.975rem + .125vw), 1.125rem)/1.55 var(--bui-font-family-base, system-ui, sans-serif);
+}
+
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--bui-font-family-serif, Georgia, serif); font-weight: 400; }
+h1 { font-size: clamp(2.25rem, calc(1.7rem + 2.75vw), 5rem); line-height: 1.02; text-wrap: balance; }
+h2 { font-size: clamp(1.625rem, calc(1.4rem + 1.125vw), 2.75rem); line-height: 1.12; }
+h3 { font-size: clamp(1.1875rem, calc(1.125rem + .3125vw), 1.5rem); line-height: 1.2; }
+p { max-inline-size: 62ch; }
+a { color: var(--bui-button-bg-primary); }
+
+:focus-visible {
+  outline: 2px solid var(--bui-button-bg-primary);
+  outline-offset: 3px;
+}
+
+.salon-section:target:focus-visible { outline: none; }
+.salon-section:target:focus-visible > h2 {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  outline: 2px solid var(--bui-button-bg-primary);
+  outline-offset: 3px;
+}
+
+.salon-shell {
+  inline-size: min(calc(100% - 2 * clamp(1rem, calc(.7rem + 1.5vw), 2.5rem)), 75rem);
+  margin-inline: auto;
+}
+
+.salon-topbar {
+  position: relative;
+  z-index: 3;
+  background: var(--bui-color-bg-surface);
+}
+
+.salon-topbar__inner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-block-size: 56px;
+  padding-block: 6px;
+}
+
+.salon-topbar__brand {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  color: var(--bui-color-text-default);
+  font: 400 clamp(1.125rem, calc(1.075rem + .25vw), 1.375rem)/1.15 var(--bui-font-family-serif, Georgia, serif);
+  text-decoration: none;
+}
+
+.salon-topbar__brand span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.salon-topbar__nav,
+.salon-topbar__cta.salon-button { display: none; }
+
+.salon-topbar__menu { flex: none; }
+.salon-topbar__menu summary {
+  display: inline-flex;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 4px;
+  border-radius: 10px;
+  font-size: clamp(.875rem, calc(.85rem + .125vw), 1rem);
+  font-weight: 700;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+
+.salon-topbar__menu summary::-webkit-details-marker { display: none; }
+
+.salon-topbar__menu-icon {
+  inline-size: 15px;
+  block-size: 12px;
+  border-block: 2px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+}
+
+.salon-topbar__menu:not([open]) nav { display: none; }
+
+.salon-topbar__menu nav {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: max(clamp(1rem, calc(.7rem + 1.5vw), 2.5rem), calc((100% - 75rem) / 2));
+  inline-size: min(calc(100vw - 2 * clamp(1rem, calc(.7rem + 1.5vw), 2.5rem)), 288px);
+  padding: 8px;
+  border: 1px solid var(--bui-color-border-default);
+  border-radius: 12px;
+  background: var(--bui-color-bg-surface);
+  box-shadow: 0 6px 18px rgb(50 35 30 / 8%);
+}
+
+.salon-topbar__menu[open] nav { animation: 150ms ease-out both salon-menu; }
+
+.salon-topbar nav a {
+  display: flex;
+  min-block-size: 44px;
+  align-items: center;
+  color: var(--bui-color-text-default);
+  font-size: clamp(.875rem, calc(.85rem + .125vw), 1rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  text-underline-offset: .3em;
+  white-space: nowrap;
+}
+
+.salon-topbar__menu nav a { padding-inline: 10px; }
+.salon-topbar nav a:hover { text-decoration: underline; }
+
+.salon-hero { background: var(--bui-color-bg-page); }
+.salon-hero__media {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.salon-hero__cover {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(12rem, 36vw, 28rem);
+  object-fit: cover;
+}
+
+.salon-hero__content {
+  inline-size: min(calc(100% - 2 * clamp(1rem, calc(.7rem + 1.5vw), 2.5rem)), 75rem);
+  min-inline-size: 0;
+  margin-inline: auto;
+  padding-block: clamp(2rem, calc(1.5rem + 2.5vw), 4.5rem);
+}
+
+.salon-hero h1 {
+  max-inline-size: min(100%, 19ch);
+  overflow-wrap: anywhere;
+}
+
+.salon-hero__logo {
+  display: block;
+  inline-size: clamp(2.5rem, calc(2.3rem + 1vw), 3.5rem);
+  block-size: auto;
+  aspect-ratio: 1;
+  margin-block-end: 12px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.salon-hero .salon-city { margin-block-start: 12px; }
+.salon-hero .salon-button--hero { display: none; margin-block-start: 20px; }
+.salon-city { color: var(--bui-color-text-muted); }
+
+.salon-button {
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 20px;
+  border: 1px solid var(--bui-button-bg-primary);
+  border-radius: 10px;
+  background: var(--bui-button-bg-primary);
+  color: var(--bui-button-text-primary);
+  cursor: pointer;
+  font: 700 clamp(.875rem, calc(.85rem + .125vw), 1rem)/1.4 var(--bui-font-family-base, system-ui, sans-serif);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.salon-button:is(:hover, :active) { background: var(--bui-color-brand-primary-hover); }
+.salon-button--outline { padding-inline: 16px; background: transparent; color: var(--bui-button-bg-primary); }
+.salon-button--outline:is(:hover, :active) { background: var(--bui-color-bg-brand-subtle); }
+.salon-button--hero, .salon-mobile-bar .salon-button { min-block-size: 48px; }
+
+.salon-main { padding-block: clamp(3rem, calc(2.4rem + 3vw), 6rem); }
+.salon-section:not(#tpl-booking:not(:has(> *))) ~ .salon-section { margin-block-start: clamp(3rem, calc(2.4rem + 3vw), 6rem); }
+.salon-section > h2, #tpl-services > h2 { margin-block-end: clamp(.75rem, calc(.65rem + .5vw), 1.25rem); }
+.salon-section > p, .salon-services-intro, .salon-location p { color: var(--bui-color-text-muted); }
+.salon-services-intro, .salon-request__intro { margin-block-end: clamp(1rem, calc(.8rem + 1vw), 2rem); }
+
+.salon-services,
+.salon-socials {
+  display: grid;
+  gap: clamp(.75rem, calc(.6rem + .75vw), 1.5rem);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.salon-services { grid-template-columns: minmax(0, 1fr); }
+.salon-services:has(> :only-child) { grid-template-columns: minmax(0, 32rem); }
+
+.salon-service {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-inline-size: 0;
+  padding: clamp(1rem, calc(.9rem + .5vw), 1.5rem);
+  border: 1px solid var(--bui-color-border-default);
+  border-radius: 14px;
+  background: var(--bui-color-bg-surface);
+  box-shadow: 0 1px 2px rgb(50 35 30 / 5%);
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out, transform 150ms ease-out;
+}
+
+.salon-service:has(.salon-service__action:focus-visible) { border-color: var(--bui-button-bg-primary); }
+.salon-service__details { overflow-wrap: anywhere; }
+.salon-service p { margin-block-start: 4px; color: var(--bui-color-text-muted); font-size: clamp(.875rem, calc(.85rem + .125vw), 1rem); line-height: 1.4; }
+
+.salon-service__action {
+  display: inline-flex;
+  align-self: start;
+  align-items: center;
+  gap: 8px;
+  max-inline-size: 100%;
+  margin-block-start: 16px;
+  color: var(--bui-button-bg-primary);
+  font-size: clamp(.875rem, calc(.85rem + .125vw), 1rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.salon-service__action::after {
+  position: absolute;
+  inset: -1px;
+  border-radius: 14px;
+  content: "";
+}
+
+.salon-service__action:focus-visible { outline: none; }
+.salon-service__action:focus-visible::after { outline: 2px solid var(--bui-button-bg-primary); outline-offset: 3px; }
+.salon-service__arrow { inline-size: 16px; font-size: 16px; line-height: 1; }
+.salon-service-request { margin-block-start: clamp(1rem, calc(.8rem + 1vw), 2rem); }
+
+/* The publisher emits a fragment link and a matching choice for each bookable service. */
+.salon-services:has(> :only-child) .salon-service__action[href^="#tpl-service-"],
+#tpl-booking:not(:has(.salon-services > :nth-child(2))) .salon-booking__summary > a {
+  display: none;
+}
+
+.salon-booking {
+  inline-size: min(100%, 48.75rem);
+  margin-block-start: clamp(1rem, calc(.8rem + 1vw), 2rem);
+  padding: clamp(1rem, calc(.9rem + .5vw), 1.5rem);
+  border: 1px solid var(--bui-color-border-default);
+  border-radius: 14px;
+  background: var(--bui-color-bg-brand-subtle);
+}
+
+#tpl-booking:has(.salon-services > li) .salon-booking { display: none; }
+#tpl-booking:has(.salon-services > :only-child) .salon-booking:has(.salon-booking__choice),
+#tpl-booking .salon-booking:has(.salon-booking__choice:target) { display: block; }
+
+.salon-booking__summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-weight: 700;
+}
+
+.salon-booking__choice { display: none; overflow-wrap: anywhere; }
+.salon-booking__choice:target,
+#tpl-booking:has(.salon-services > :only-child) .salon-booking__choice:only-child { display: block; }
+.salon-booking__summary:not(:has(.salon-booking__choice)) { display: none; }
+.salon-booking__intro { margin-block: 4px clamp(.75rem, calc(.65rem + .5vw), 1.25rem); font-size: clamp(.875rem, calc(.85rem + .125vw), 1rem); color: var(--bui-color-text-muted); }
+#tpl-calendar { min-inline-size: 0; }
+.salon-location { display: grid; gap: clamp(1rem, calc(.8rem + 1vw), 2rem); }
+.salon-location .salon-city { font-weight: 700; color: var(--bui-color-text-default); }
+.salon-address, .salon-location h3 { margin-block: 4px; }
+.salon-location [data-brave-slot="business-hours"] { white-space: pre-line; }
+.salon-text-link, .salon-socials a, .salon-booking__summary a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-size: clamp(.875rem, calc(.85rem + .125vw), 1rem);
+  font-weight: 700;
+  text-underline-offset: .25em;
+}
+
+.salon-contact, .salon-socials { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.salon-socials { flex-basis: 100%; }
+
+.salon-footer .salon-shell {
+  padding-block: clamp(1rem, calc(.8rem + 1vw), 2rem) clamp(3rem, calc(2.4rem + 3vw), 6rem);
+  border-block-start: 1px solid var(--bui-color-border-default);
+}
+
+.salon-footer__name { font-weight: 700; }
+.salon-footer h2 { margin: 12px 0 4px; color: var(--bui-button-bg-primary); font: 700 clamp(.875rem, calc(.85rem + .125vw), 1rem)/1.4 var(--bui-font-family-base, system-ui, sans-serif); }
+.salon-footer p:last-child { color: var(--bui-color-text-muted); font-size: clamp(.875rem, calc(.85rem + .125vw), 1rem); }
+.salon-mobile-bar { display: none; }
+
+.salon-section > .salon-form-note { margin-block-start: 12px; font-size: clamp(.875rem, calc(.85rem + .125vw), 1rem); }
+.salon-form-note a { font-weight: 700; text-underline-offset: .2em; }
+
+@keyframes salon-menu {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .salon-service:has(.salon-service__action:hover) {
+    border-color: var(--bui-button-bg-primary);
+    box-shadow: 0 6px 18px rgb(50 35 30 / 8%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .salon-service:has(.salon-service__action:hover):not(:focus-within) { transform: translateY(-2px); }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .salon-topbar__menu[open] nav { animation: none; }
+}
+
+@media (width < 600px) {
+  :root {
+    scroll-padding-block-end: calc(65px + env(safe-area-inset-bottom, 0px) + 12px);
+  }
+
+  .salon-footer { padding-block-end: calc(65px + env(safe-area-inset-bottom, 0px) + 12px); }
+
+  .salon-mobile-bar {
+    position: fixed;
+    z-index: 2;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 8px clamp(1rem, calc(.7rem + 1.5vw), 2.5rem) calc(8px + env(safe-area-inset-bottom, 0px));
+    border-block-start: 1px solid var(--bui-color-border-default);
+    background: var(--bui-color-bg-surface);
+  }
+
+  .salon-mobile-bar a { -webkit-tap-highlight-color: transparent; }
+  .salon-mobile-bar a:not(.salon-button--outline) { inline-size: 100%; }
+
+  @container salon (width < 20rem) {
+    .salon-mobile-bar { grid-template-columns: minmax(0, 1fr); }
+    .salon-footer { padding-block-end: calc(65px + env(safe-area-inset-bottom, 0px) + 68px); }
+    :is(#tpl-booking, #tpl-services, #tpl-request, #tpl-sobre, #tpl-onde, #tpl-contato) {
+      scroll-margin-block-end: 56px;
+    }
+  }
+}
+
+@container salon (width < 16rem) {
+  .salon-service__arrow { display: none; }
+  .salon-booking { padding: 12px; }
+}
+
+@container salon (width < 12rem) {
+  .salon-contact .salon-button { padding-inline: 8px; }
+}
+
+@media (min-width: 600px) {
+  .salon-topbar__inner { min-block-size: 64px; gap: 8px; }
+  .salon-topbar__cta.salon-button, .salon-hero .salon-button--hero { display: inline-flex; }
+  .salon-location { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  @container salon (min-width: 37.5rem) {
+    .salon-services:not(:has(> :only-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .salon-socials { flex-basis: auto; }
+}
+
+@media (min-width: 1024px) {
+
+  @container salon (min-width: 64rem) {
+    .salon-services:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @container salon (min-width: 57rem) {
+    .salon-topbar__inner { min-block-size: 68px; gap: 24px; }
+    .salon-topbar__brand { flex: 1 1 0; }
+    .salon-topbar__nav { display: flex; gap: 16px; }
+    .salon-topbar__menu { display: none; }
+  }
+}
+
+#tpl-booking:not(:has(> *)),
+#tpl-booking:has(.salon-services > :only-child) .salon-services-intro {
+  display: none;
+}
