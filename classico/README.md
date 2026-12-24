@@ -1,6 +1,6 @@
 # Modelo Clássico
 
-A seção «Serviços» mostra a lista de serviços do salão, que o publicador preenche. As classes `salon-*` e os alvos `tpl-…` ligam o HTML do modelo à folha de estilo da página publicada.
+A seção «Serviços» mostra a lista de serviços do salão, que o publicador preenche. Com a agenda aberta, todo serviço leva a ela com «Ver horários», qualquer que seja a duração. As classes `salon-*` e os alvos `tpl-…` ligam o HTML do modelo à folha de estilo da página publicada.
 
 ## Regras do page.css
 
